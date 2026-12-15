@@ -1,0 +1,266 @@
+\UseRawInputEncoding
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{inconsolata}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{amssymb}
+
+\definecolor{nordzero}{HTML}{2E3440}
+\definecolor{nordone}{HTML}{3B4252}
+\definecolor{nordtwo}{HTML}{434C5E}
+\definecolor{nordthree}{HTML}{4C566A}
+\definecolor{nordfour}{HTML}{D8DEE9}
+\definecolor{nordsix}{HTML}{ECEFF4}
+\definecolor{nordseven}{HTML}{8FBCBB}
+\definecolor{nordeight}{HTML}{88C0D0}
+\definecolor{nordnine}{HTML}{81A1C1}
+\definecolor{nordfourteen}{HTML}{A3BE8C}
+\definecolor{nordmuted}{HTML}{7B88A1}
+
+\setbeamercolor{background canvas}{bg=nordzero}
+\setbeamercolor{normal text}{fg=nordsix}
+\setbeamercolor{frametitle}{fg=nordsix}
+\setbeamercolor{itemize item}{fg=nordeight}
+\setbeamercolor{enumerate item}{fg=nordeight}
+\setbeamercolor{block title}{fg=nordzero,bg=nordeight}
+\setbeamercolor{block body}{fg=nordsix,bg=nordone}
+\setbeamercolor{footline}{fg=nordfour,bg=nordzero}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+\setbeamertemplate{frametitle}{
+	\vskip0.5em
+	{\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}
+	\vskip0.2em
+	{\color{nordthree}\hrule height 0.8pt}
+	\vskip0.3em
+}
+
+\setbeamertemplate{footline}{
+	\begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1ex,leftskip=1em,rightskip=1em]{footline}
+		\usebeamerfont{footline} Кейс N 204 'Основы React' \hfill \insertframenumber\,/\,11
+	\end{beamercolorbox}
+}
+
+\lstdefinelanguage{TypeScript}{
+	morekeywords={const,let,var,function,return,if,else,for,while,do,switch,case,break,
+		continue,new,typeof,instanceof,try,catch,finally,throw,class,extends,super,this,
+		import,export,from,default,async,await,yield,delete,void,in,of,true,false,null,undefined},
+	sensitive=true,
+	morecomment=[l]{//},
+	morecomment=[s]{/*}{*/},
+	morestring=[b]',
+	morestring=[b]",
+	morestring=[b]`,
+}
+
+\lstdefinestyle{ts}{
+	language=TypeScript,
+	basicstyle=\ttfamily\scriptsize\color{nordsix},
+	keywordstyle=\color{nordnine}\bfseries,
+	commentstyle=\color{nordmuted}\itshape,
+	stringstyle=\color{nordfourteen},
+	morekeywords={number,string,boolean,interface,type,useState,useEffect,useCallback,
+		fetch,AbortController,console,document,localStorage,Number,Math,Object},
+	backgroundcolor=\color{nordone},
+	frame=single,
+	rulecolor=\color{nordthree},
+	framesep=4pt,
+	xleftmargin=4pt,
+	showstringspaces=false,
+	breaklines=true,
+	columns=fullflexible,
+	aboveskip=0.5em,
+	belowskip=0.3em,
+}
+
+\title{Счётчик и конвертер валют}
+\date{2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+	\begin{center}
+		{\footnotesize\color{nordfour} АО 'НПП 'Радар ммс'\\[0.2em]
+		Кейс-фестиваль 'Будущее Петербурга - в творчестве юных'}\\[1.2em]
+		{\LARGE\bfseries\color{nordsix} Счётчик и конвертер валют}\\[0.8em]
+		{\small
+			\begin{tabular}{r@{\hspace{0.8em}}l}
+				\color{nordfour} Тематическое направление: & Информационно-коммуникационные технологии\\[0.3em]
+				\color{nordfour} N кейса, название: & N 204 'Основы React'\\[0.3em]
+				\color{nordfour} Автор: & Спицын Олег Андреевич\\[0.3em]
+				\color{nordfour} Класс: & 10\\[0.3em]
+				\color{nordfour} Образовательное учреждение, город: & ГБОУ СОШ N303, Санкт-Петербург\\[0.3em]
+				\color{nordfour} Научный руководитель/консультант: & Овчинников Виктор Алексеевич\\
+		\end{tabular}}\\[1.2em]
+		{\color{nordfour}\small 2026 год}
+	\end{center}
+\end{frame}
+
+\begin{frame}{Задача: кейс N 204 'Основы React'}
+	\textbf{\color{nordeight}Цель:} создать одностраничное приложение на React и TypeScript.
+	\vspace{0.5em}
+	{\small
+		\begin{enumerate}\setlength{\itemsep}{0.4em}
+			\item \textbf{Счётчик:} хранит число; кнопки INC (+1), DEC (-1), RND (случайное число), RESET (сброс).
+			\item \textbf{Старт:} при открытии страницы число загружается с сайта \texttt{random.org}.
+			\item \textbf{Конвертер:} два поля выбора валюты, ввод суммы и автоматический расчёт.
+			\item \textbf{Логика:} вся логика кнопок счётчика вынесена в отдельный хук.
+			\item \textbf{Данные:} курсы валют берутся из API 
+		\end{enumerate}}
+	\vfill
+\end{frame}
+
+\begin{frame}{Обзор источников}
+\small\color{nordsix}
+% \begin{enumerate}\setlength{\itemsep}{0.5em}
+\normalfont В учебных примерах, а так же некоторых конверторах нет обработки ошибок, и гонки состояний.
+% \end{enumerate}
+\end{frame}
+
+\begin{frame}{Этапы работы над проектом}
+	\centering
+	\begin{tikzpicture}[
+		stage/.style={rounded corners=4pt, draw=nordthree, fill=nordone,
+			text width=3.6cm, minimum height=1.6cm, align=center,
+			font=\scriptsize, text=nordsix},
+		arr/.style={-{Stealth[length=2.2mm]}, nordmuted, thick}
+		]
+		\node[stage] (s1) at (0,0)     {\color{nordeight}\bfseries 1. Анализ задачи\\[0.2em]\normalfont Разбиение на простые подзадачи};
+		\node[stage] (s2) at (4.4,0)   {\color{nordeight}\bfseries 2. Написание скелета\\[0.2em]\normalfont Использование псевдокода для логики};
+		\node[stage] (s3) at (8.8,0)   {\color{nordeight}\bfseries 3. Улучшение архитектуры\\[0.2em]\normalfont Вынесение всей логики в хуки};
+		\node[stage] (s4) at (8.8,-2.3){\color{nordeight}\bfseries 4. Подключение API\\[0.2em]\normalfont Настройка API и обработка ошибок};
+		\node[stage] (s5) at (4.4,-2.3){\color{nordeight}\bfseries 5. Локализация\\[0.2em]\normalfont Добавлена поддержка локализации через словари};
+		\node[stage] (s6) at (0,-2.3)  {\color{nordeight}\bfseries 6. Тесты\\[0.2em]\normalfont Окончательная проверка работоспособности};
+		\draw[arr] (s1) -- (s2);
+		\draw[arr] (s2) -- (s3);
+		\draw[arr] (s3) -- (s4);
+		\draw[arr] (s4) -- (s5);
+		\draw[arr] (s5) -- (s6);
+	\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Архитектура проекта}
+	\centering
+	\begin{tikzpicture}[
+		box/.style={rounded corners=3pt, draw=nordthree, fill=nordone, text=nordsix,
+			minimum height=0.6cm, minimum width=3.2cm, align=center, font=\scriptsize},
+		wide/.style={box, minimum width=6.8cm},
+		api/.style={box, draw=nordseven, text=nordseven},
+		arr/.style={-{Stealth[length=2mm]}, nordmuted, thick},
+		net/.style={arr, dashed, draw=nordseven}
+		]
+		\node[wide] (lp)  at (0,0.5)     {i18n Context};
+		\node[wide] (app) at (0,-0.4)    {App};
+		\node[box]  (cnt) at (-3.4,-1.4) {Counter};
+		\node[box]  (cnv) at (3.4,-1.4)  {CurrencyConverter};
+		\node[box]  (uc)  at (-3.4,-2.4) {useCounter};
+		\node[box]  (ue)  at (3.4,-2.4)  {useExchangeRate};
+		\node[api]  (rnd) at (-3.4,-3.5) {random.org};
+		\node[api]  (ff)  at (3.4,-3.5)  {api.frankfurter.dev};
+		\draw[arr] (lp) -- (app);
+		\draw[arr] (app.south) -- ++(0,-0.25) -| (cnt);
+		\draw[arr] (app.south) -- ++(0,-0.25) -| (cnv);
+		\draw[arr] (cnt) -- (uc);
+		\draw[arr] (cnv) -- (ue);
+	\end{tikzpicture}
+	\vspace{0.4em}
+\end{frame}
+
+\begin{frame}[fragile]{Счётчик: хук useCounter}
+	\begin{lstlisting}[style=ts]
+export function useCounter(initialValue: number) {
+  const [value, setValue] = useState(initialValue);
+  const inc = () => setValue(v => v + 1);
+  const dec = () => setValue(v => v - 1);
+  const rnd = () => setValue(v => v + randInt(-50, 50));
+  const reset = () => setValue(initialValue);
+  return { value, inc, dec, rnd, reset };
+}
+	\end{lstlisting}
+	\begin{itemize}\setlength{\itemsep}{0.3em}
+		\item Использование функционального обновления гарантирует бистрое обновление
+		\item При загрузке программа запрашивает число у \texttt{random.org}. Если сайт не отвечает, ставится 0 и выводится сообщение.
+	\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Конвертер: курсы из Frankfurter}
+	{\small
+		\begin{itemize}\setlength{\itemsep}{0.25em}
+			\item Хук \texttt{useExchangeRate} делает запрос в интернет только когда пользователь меняет валюту.
+			\item Используется \texttt{AbortController} для управления запросом.
+	\end{itemize}}
+	\begin{lstlisting}[style=ts]
+const controller = new AbortController();
+const res = await fetch(
+  `https://api.frankfurter.dev/v2/rate/${from}/${to}`,
+  { signal: controller.signal }
+);
+if (!res.ok) throw new Error('rate request failed');
+const data = await res.json();
+setRate(data.rate);
+	\end{lstlisting}
+	{\small\color{nordfour}\texttt{AbortController} отменяет старый запрос, если пользователь быстро выбрал другую валюту. Это гарантирует, что на экране всегда актуальный курс.}
+\end{frame}
+
+\begin{frame}{Различные сценарии}
+	\small
+	\begin{tabular}{p{5.0cm}p{8.0cm}}
+		\toprule
+		\rowcolor{nordtwo}
+		\textbf{\color{nordeight}Сценарий} & \textbf{\color{nordeight}Результат}\\
+		\midrule
+		\texttt{random.org} не отвечает & Ставится число 0, выводится сообщение\\[0.35em]
+		Frankfurter не отвечает & Выводится сообщение\\[0.35em]
+		Быстрая смена валют & Старый запрос в отменяется, чтобы не показать устаревший курс\\[0.35em]
+		Ввод букв вместо чисел & Стоит фильтр, который не позволяет вводить буквы\\
+		\bottomrule
+	\end{tabular}
+\end{frame}
+
+\begin{frame}{Технические характеристики}
+	\small
+	\begin{tabular}{p{4.5cm}p{8.5cm}}
+		\toprule
+		\rowcolor{nordtwo}
+		\textbf{\color{nordeight}Что использовалось} & \textbf{\color{nordeight}Реализация}\\
+		\midrule
+		Язык и библиотека & TypeScript, React\\[0.3em]
+		Сборка и стили & Vite и CSS\\[0.3em]
+        Требования к сборке & Node.js 18+\\[0.3em]
+        Требования к просмотру & Любой современный браузер с поддержкой JavaScript\\
+		\bottomrule
+	\end{tabular}
+\end{frame}
+
+\begin{frame}{Практическая ценность}
+	\small
+	\begin{tabular}{p{6.0cm}p{7.0cm}}
+		\toprule
+		\rowcolor{nordtwo}
+		\textbf{\color{nordeight}Приём из проекта} & \textbf{\color{nordeight}Где можно применить}\\
+		\midrule
+		Хуки с логикой отдельно от интерфейса & Приложения в headless режиме\\[0.35em]
+		Отмена устаревших запросов, обработка ошибок & Любые приложения с использованием API\\[0.35em]
+		\bottomrule
+	\end{tabular}
+	\vspace{0.7em}
+\end{frame}
+
+\begin{frame}{Спасибо за внимание!}
+	\centering
+	\vspace{1.5em}
+	{\small\color{nordfour}Готов ответить на ваши вопросы.}
+\end{frame}
+
+\end{document}
